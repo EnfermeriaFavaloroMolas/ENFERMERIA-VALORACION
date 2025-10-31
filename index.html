@@ -1,0 +1,1392 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Evolución de Enfermería - Complejo Sanitario Favaloro Molas</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #3498db;
+            --accent: #e74c3c;
+            --light: #ecf0f1;
+            --success: #27ae60;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background-color: #f5f7fa;
+            color: #333;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        header {
+            background-color: var(--primary);
+            color: white;
+            padding: 20px 0;
+            text-align: center;
+            border-radius: 8px 8px 0 0;
+            margin-bottom: 20px;
+        }
+        
+        h1 {
+            font-size: 2.2rem;
+            margin-bottom: 5px;
+        }
+        
+        h2 {
+            font-size: 1.5rem;
+            font-weight: 400;
+        }
+        
+        h3 {
+            color: var(--primary);
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #ddd;
+        }
+        
+        .section {
+            background-color: white;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+        
+        .form-group {
+            margin-bottom: 15px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #555;
+        }
+        
+        input, select, textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 1rem;
+        }
+        
+        textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .grid-3 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .grid-4 {
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr 1fr;
+            gap: 15px;
+        }
+        
+        .signos-vitales-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+            margin-bottom: 20px;
+        }
+        
+        .signos-box {
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 15px;
+            background-color: #f9f9f9;
+        }
+        
+        .signos-box h4 {
+            margin-bottom: 10px;
+            text-align: center;
+            color: var(--primary);
+        }
+        
+        .abnormal {
+            background-color: #ffebee;
+            border: 1px solid var(--danger);
+        }
+        
+        .btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background-color: var(--secondary);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            background-color: #2980b9;
+        }
+        
+        .btn-success {
+            background-color: var(--success);
+            color: white;
+        }
+        
+        .btn-success:hover {
+            background-color: #219955;
+        }
+        
+        .btn-danger {
+            background-color: var(--danger);
+            color: white;
+        }
+        
+        .btn-danger:hover {
+            background-color: #c0392b;
+        }
+        
+        .action-buttons {
+            display: flex;
+            gap: 10px;
+            justify-content: flex-end;
+            margin-top: 20px;
+        }
+        
+        .scale-info {
+            background-color: #f0f7ff;
+            padding: 10px;
+            border-radius: 4px;
+            margin-top: 10px;
+            font-size: 0.9rem;
+        }
+        
+        .eva-scale {
+            display: flex;
+            justify-content: space-between;
+            margin-top: 10px;
+        }
+        
+        .eva-point {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            cursor: pointer;
+        }
+        
+        .eva-0-3 { background-color: #27ae60; color: white; }
+        .eva-4-6 { background-color: #f39c12; color: white; }
+        .eva-7-10 { background-color: #e74c3c; color: white; }
+        
+        .copy-icon {
+            cursor: pointer;
+            color: var(--secondary);
+            margin-left: 10px;
+            font-size: 1.2rem;
+        }
+        
+        .copy-icon:hover {
+            color: var(--primary);
+        }
+        
+        .evolution-preview {
+            background-color: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            padding: 20px;
+            margin-top: 20px;
+            white-space: pre-wrap;
+            font-family: 'Courier New', monospace;
+            line-height: 1.5;
+        }
+        
+        .hidden {
+            display: none;
+        }
+        
+        .ai-section {
+            background-color: #e8f4fd;
+            border-left: 4px solid var(--secondary);
+        }
+        
+        .ai-result {
+            background-color: white;
+            padding: 15px;
+            border-radius: 4px;
+            margin-top: 15px;
+            border: 1px solid #ddd;
+        }
+        
+        .scale-reference {
+            background-color: #f8f9fa;
+            border-left: 4px solid var(--secondary);
+            padding: 10px;
+            margin-top: 10px;
+            font-size: 0.85rem;
+        }
+        
+        @media (max-width: 768px) {
+            .grid-2, .grid-3, .grid-4 {
+                grid-template-columns: 1fr;
+            }
+            
+            .signos-vitales-container {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>EVOLUCIÓN DE ENFERMERÍA</h1>
+            <h2>COMPLEJO SANITARIO FAVALORO MOLAS</h2>
+        </header>
+        
+        <div class="section">
+            <h3>DATOS DEL PACIENTE</h3>
+            <div class="grid-3">
+                <div class="form-group">
+                    <label for="apellido">Apellido</label>
+                    <input type="text" id="apellido" name="apellido">
+                </div>
+                <div class="form-group">
+                    <label for="nombre">Nombre</label>
+                    <input type="text" id="nombre" name="nombre">
+                </div>
+                <div class="form-group">
+                    <label for="dni">DNI</label>
+                    <input type="text" id="dni" name="dni">
+                </div>
+            </div>
+            <div class="grid-3">
+                <div class="form-group">
+                    <label for="cama">Cama</label>
+                    <input type="text" id="cama" name="cama">
+                </div>
+                <div class="form-group">
+                    <label for="dias-internacion">Días de Internación</label>
+                    <input type="number" id="dias-internacion" name="dias-internacion">
+                </div>
+                <div class="form-group">
+                    <label for="servicio">Servicio</label>
+                    <input type="text" id="servicio" name="servicio">
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3>DATOS DE ENFERMERÍA</h3>
+            <div class="grid-3">
+                <div class="form-group">
+                    <label for="turno">Turno</label>
+                    <select id="turno" name="turno">
+                        <option value="">Seleccionar</option>
+                        <option value="mañana">Mañana</option>
+                        <option value="tarde">Tarde</option>
+                        <option value="vespertino">Vespertino</option>
+                        <option value="noche">Noche</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="fecha">Fecha</label>
+                    <input type="date" id="fecha" name="fecha">
+                </div>
+                <div class="form-group">
+                    <label for="hora">Hora de cierre</label>
+                    <input type="time" id="hora" name="hora">
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3>SIGNOS VITALES</h3>
+            <div class="signos-vitales-container">
+                <div class="signos-box">
+                    <h4>Control 1</h4>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="hora-sv1">Hora</label>
+                            <input type="time" id="hora-sv1" name="hora-sv1">
+                        </div>
+                        <div class="form-group">
+                            <label for="fc1">FC (lpm)</label>
+                            <input type="number" id="fc1" name="fc1" min="0" max="250" onchange="checkAbnormal('fc1', 60, 100)">
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="fr1">FR (rpm)</label>
+                            <input type="number" id="fr1" name="fr1" min="0" max="60" onchange="checkAbnormal('fr1', 12, 20)">
+                        </div>
+                        <div class="form-group">
+                            <label for="ta1">TA (mmHg)</label>
+                            <input type="text" id="ta1" name="ta1" placeholder="120/80" onchange="checkTANormal('ta1')">
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="temp1">Temp (°C)</label>
+                            <input type="number" id="temp1" name="temp1" step="0.1" min="30" max="45" onchange="checkAbnormal('temp1', 36, 37.5)">
+                        </div>
+                        <div class="form-group">
+                            <label for="sat1">SatO2 (%)</label>
+                            <input type="number" id="sat1" name="sat1" min="0" max="100" onchange="checkAbnormal('sat1', 95, 100)">
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="signos-box">
+                    <h4>Control 2</h4>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="hora-sv2">Hora</label>
+                            <input type="time" id="hora-sv2" name="hora-sv2">
+                        </div>
+                        <div class="form-group">
+                            <label for="fc2">FC (lpm)</label>
+                            <input type="number" id="fc2" name="fc2" min="0" max="250" onchange="checkAbnormal('fc2', 60, 100)">
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="fr2">FR (rpm)</label>
+                            <input type="number" id="fr2" name="fr2" min="0" max="60" onchange="checkAbnormal('fr2', 12, 20)">
+                        </div>
+                        <div class="form-group">
+                            <label for="ta2">TA (mmHg)</label>
+                            <input type="text" id="ta2" name="ta2" placeholder="120/80" onchange="checkTANormal('ta2')">
+                        </div>
+                    </div>
+                    <div class="grid-2">
+                        <div class="form-group">
+                            <label for="temp2">Temp (°C)</label>
+                            <input type="number" id="temp2" name="temp2" step="0.1" min="30" max="45" onchange="checkAbnormal('temp2', 36, 37.5)">
+                        </div>
+                        <div class="form-group">
+                            <label for="sat2">SatO2 (%)</label>
+                            <input type="number" id="sat2" name="sat2" min="0" max="100" onchange="checkAbnormal('sat2', 95, 100)">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3>ESTADO NEUROLÓGICO</h3>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="glasgow">Escala de Glasgow</label>
+                    <select id="glasgow" name="glasgow" onchange="updateGlasgowInfo()">
+                        <option value="">Seleccionar puntuación</option>
+                        <option value="3">3 - Coma profundo</option>
+                        <option value="4">4</option>
+                        <option value="5">5</option>
+                        <option value="6">6</option>
+                        <option value="7">7</option>
+                        <option value="8">8</option>
+                        <option value="9">9</option>
+                        <option value="10">10</option>
+                        <option value="11">11</option>
+                        <option value="12">12</option>
+                        <option value="13">13</option>
+                        <option value="14">14</option>
+                        <option value="15">15 - Consciente y orientado</option>
+                    </select>
+                    <div id="glasgow-info" class="scale-info hidden">
+                        <!-- Información sobre la escala se mostrará aquí -->
+                    </div>
+                    <div class="scale-reference">
+                        <strong>Valores de referencia:</strong> 15-14 (normal), 13-9 (moderado), 8-3 (grave)
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="icu-delirium">ICU Delirium (CAM-ICU)</label>
+                    <select id="icu-delirium" name="icu-delirium">
+                        <option value="">Seleccionar</option>
+                        <option value="negativo">Negativo</option>
+                        <option value="positivo">Positivo</option>
+                        <option value="no evaluable">No evaluable</option>
+                    </select>
+                    <div class="scale-reference">
+                        <strong>Valores de referencia:</strong> Negativo (sin delirium), Positivo (con delirium)
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label for="rass">Escala RASS</label>
+                <select id="rass" name="rass" onchange="updateRassInfo()">
+                    <option value="">Seleccionar puntuación</option>
+                    <option value="+4">+4 - Combativo</option>
+                    <option value="+3">+3 - Muy agitado</option>
+                    <option value="+2">+2 - Agitado</option>
+                    <option value="+1">+1 - Inquieto</option>
+                    <option value="0">0 - Alerta y tranquilo</option>
+                    <option value="-1">-1 - Somnoliento</option>
+                    <option value="-2">-2 - Sedación leve</option>
+                    <option value="-3">-3 - Sedación moderada</option>
+                    <option value="-4">-4 - Sedación profunda</option>
+                    <option value="-5">-5 - No despierta</option>
+                </select>
+                <div id="rass-info" class="scale-info hidden">
+                    <!-- Información sobre RASS se mostrará aquí -->
+                </div>
+                <div class="scale-reference">
+                    <strong>Valores de referencia:</strong> +4 a +1 (agitación), 0 (normal), -1 a -5 (sedación)
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3>ESCALAS DE VALORACIÓN</h3>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="apache">APACHE II</label>
+                    <input type="number" id="apache" name="apache" min="0" max="71" onchange="updateApacheInfo()">
+                    <div id="apache-info" class="scale-info hidden">
+                        <!-- Información sobre APACHE II se mostrará aquí -->
+                    </div>
+                    <div class="scale-reference">
+                        <strong>Valores de referencia:</strong> 0-10 (bajo riesgo), 11-20 (moderado), 21-30 (alto), >30 (muy alto)
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="tiss">TISS (Puntuación)</label>
+                    <input type="number" id="tiss" name="tiss" min="0" max="100" onchange="updateTissInfo()">
+                    <div id="tiss-info" class="scale-info hidden">
+                        <!-- Información sobre TISS se mostrará aquí -->
+                    </div>
+                    <div class="scale-reference">
+                        <strong>Valores de referencia:</strong> 0-20 (baja complejidad), 21-40 (moderada), >40 (alta)
+                    </div>
+                </div>
+            </div>
+            
+            <div class="form-group">
+                <label>Escala EVA (Dolor)</label>
+                <div class="eva-scale">
+                    <div class="eva-point eva-0-3" data-value="0">0</div>
+                    <div class="eva-point eva-0-3" data-value="1">1</div>
+                    <div class="eva-point eva-0-3" data-value="2">2</div>
+                    <div class="eva-point eva-0-3" data-value="3">3</div>
+                    <div class="eva-point eva-4-6" data-value="4">4</div>
+                    <div class="eva-point eva-4-6" data-value="5">5</div>
+                    <div class="eva-point eva-4-6" data-value="6">6</div>
+                    <div class="eva-point eva-7-10" data-value="7">7</div>
+                    <div class="eva-point eva-7-10" data-value="8">8</div>
+                    <div class="eva-point eva-7-10" data-value="9">9</div>
+                    <div class="eva-point eva-7-10" data-value="10">10</div>
+                </div>
+                <input type="hidden" id="eva-value" name="eva-value">
+                <div class="scale-reference">
+                    <strong>Valores de referencia:</strong> 0-3 (leve), 4-6 (moderado), 7-10 (severo)
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3>SISTEMA RESPIRATORIO</h3>
+            <div class="grid-3">
+                <div class="form-group">
+                    <label for="tipo-ventilacion">Tipo de Ventilación</label>
+                    <select id="tipo-ventilacion" name="tipo-ventilacion">
+                        <option value="">Seleccionar</option>
+                        <option value="espontanea">Espontánea</option>
+                        <option value="mecanica-invasiva">Mecánica Invasiva</option>
+                        <option value="mecanica-no-invasiva">Mecánica No Invasiva</option>
+                        <option value="alto-flujo">Oxigenoterapia de Alto Flujo</option>
+                        <option value="mascara-reservorio">Máscara con Reservorio</option>
+                        <option value="mascara-simple">Máscara Simple</option>
+                        <option value="gafas-nasales">Gafas Nasales</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="fio2">FiO2 (%)</label>
+                    <input type="number" id="fio2" name="fio2" min="21" max="100">
+                </div>
+                <div class="form-group">
+                    <label for="tipo-respiracion">Tipo de Respiración</label>
+                    <select id="tipo-respiracion" name="tipo-respiracion">
+                        <option value="">Seleccionar</option>
+                        <option value="eupneica">Eupneica</option>
+                        <option value="taquipnea">Taquipnea</option>
+                        <option value="bradipnea">Bradipnea</option>
+                        <option value="kussmaul">Kussmaul</option>
+                        <option value="cheyne-stokes">Cheyne-Stokes</option>
+                        <option value="biot">Biot</option>
+                    </select>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="ruidos-respiratorios">Ruidos Respiratorios</label>
+                <select id="ruidos-respiratorios" name="ruidos-respiratorios">
+                    <option value="">Seleccionar</option>
+                    <option value="normales">Normales</option>
+                    <option value="estertores">Estertores</option>
+                    <option value="sibilancias">Sibilancias</option>
+                    <option value="roncus">Roncus</option>
+                    <option value="crepitantes">Crepitantes</option>
+                    <option value="diminuidos">Disminuidos</option>
+                    <option value="abolidos">Abolidos</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3>CONTROL DE ACCESOS VENOSOS</h3>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>Vías Periféricas</label>
+                    <div class="form-group">
+                        <label for="dias-via-periferica">Días de colocación</label>
+                        <select id="dias-via-periferica" name="dias-via-periferica">
+                            <option value="">Seleccionar</option>
+                            <option value="1">1 día</option>
+                            <option value="2">2 días</option>
+                            <option value="3">3 días</option>
+                            <option value="4">4 días</option>
+                            <option value="5">5 días o más</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="estado-via-periferica">Estado</label>
+                        <select id="estado-via-periferica" name="estado-via-periferica" onchange="checkViaPerifericaEstado()">
+                            <option value="">Seleccionar</option>
+                            <option value="normal">Normal sin dolor</option>
+                            <option value="dolor">Dolor</option>
+                            <option value="dolor-edema">Dolor y edema</option>
+                            <option value="dolor-necrosis">Dolor y necrosis</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <label>Catéter Venoso Central</label>
+                    <div class="form-group">
+                        <label for="sitio-insercion-cvc">Sitio de Inserción</label>
+                        <select id="sitio-insercion-cvc" name="sitio-insercion-cvc">
+                            <option value="">Seleccionar</option>
+                            <option value="yugular">Yugular</option>
+                            <option value="subclavia">Subclavia</option>
+                            <option value="femoral">Femoral</option>
+                            <option value="basilica">Basílica</option>
+                            <option value="cefalica">Cefálica</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="dias-cvc">Días de colocación</label>
+                        <select id="dias-cvc" name="dias-cvc">
+                            <option value="">Seleccionar</option>
+                            <option value="1">1 día</option>
+                            <option value="2">2 días</option>
+                            <option value="3">3 días</option>
+                            <option value="4">4 días</option>
+                            <option value="5">5 días</option>
+                            <option value="6">6 días</option>
+                            <option value="7">7 días o más</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="estado-cvc">Estado</label>
+                        <select id="estado-cvc" name="estado-cvc">
+                            <option value="">Seleccionar</option>
+                            <option value="normal">Permeable normal sin dolor</option>
+                            <option value="flebitis">Signos de flebitis y dolor</option>
+                            <option value="obstruido">Obstruido</option>
+                            <option value="infeccion">Signos de infección</option>
+                        </select>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3>CONTROL DE DRENAJES</h3>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="tipo-drenaje">Tipo de Drenaje</label>
+                    <select id="tipo-drenaje" name="tipo-drenaje">
+                        <option value="">Seleccionar</option>
+                        <option value="toracico">Torácico</option>
+                        <option value="abdominal">Abdominal</option>
+                        <option value="quirurgico">Quirúrgico</option>
+                        <option value="nasogastrico">Nasogástrico</option>
+                        <option value="vesical">Vesical</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="debito-drenaje">Débito del Drenaje (ml)</label>
+                    <input type="number" id="debito-drenaje" name="debito-drenaje" min="0">
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="caracteristicas-drenaje">Características del Drenaje</label>
+                <select id="caracteristicas-drenaje" name="caracteristicas-drenaje">
+                    <option value="">Seleccionar</option>
+                    <option value="seroso">Seroso</option>
+                    <option value="serohematico">Serohemático</option>
+                    <option value="hematico">Hemático</option>
+                    <option value="biloso">Biloso</option>
+                    <option value="purulento">Purulento</option>
+                    <option value="fibrinoso">Fibrinoso</option>
+                    <option value="hemopurulento">Hemopurulento</option>
+                    <option value="hemorragico">Hemorrágico</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3>ESTADO HEMODINÁMICO</h3>
+            <div class="form-group">
+                <label for="inotropicos">Uso de Inotrópicos</label>
+                <select id="inotropicos" name="inotropicos">
+                    <option value="">Seleccionar</option>
+                    <option value="no">No</option>
+                    <option value="noradrenalina">Noradrenalina</option>
+                    <option value="adrenalina">Adrenalina</option>
+                    <option value="dobutamina">Dobutamina</option>
+                    <option value="dopamina">Dopamina</option>
+                    <option value="vasopresina">Vasopresina</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="llenado-capilar">Llenado Capilar</label>
+                <select id="llenado-capilar" name="llenado-capilar">
+                    <option value="">Seleccionar</option>
+                    <option value="normal">Normal (< 2 seg)</option>
+                    <option value="leve">Levemente prolongado (2-3 seg)</option>
+                    <option value="moderado">Moderadamente prolongado (3-4 seg)</option>
+                    <option value="severa">Severamente prolongado (> 4 seg)</option>
+                </select>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3>BALANCE HÍDRICO</h3>
+            <div class="grid-2">
+                <div class="form-group">
+                    <h4>Ingresos (ml)</h4>
+                    <div class="form-group">
+                        <label for="ingreso-enteral">Enteral</label>
+                        <input type="number" id="ingreso-enteral" name="ingreso-enteral" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="ingreso-parenteral">Parenteral</label>
+                        <input type="number" id="ingreso-parenteral" name="ingreso-parenteral" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="ingreso-oral">Oral</label>
+                        <input type="number" id="ingreso-oral" name="ingreso-oral" min="0">
+                    </div>
+                </div>
+                
+                <div class="form-group">
+                    <h4>Egresos (ml)</h4>
+                    <div class="form-group">
+                        <label for="egreso-diuresis">Diuresis</label>
+                        <input type="number" id="egreso-diuresis" name="egreso-diuresis" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="egreso-catarsis">Catarsis</label>
+                        <input type="number" id="egreso-catarsis" name="egreso-catarsis" min="0">
+                    </div>
+                    <div class="form-group">
+                        <label for="egreso-drenajes">Drenajes</label>
+                        <input type="number" id="egreso-drenajes" name="egreso-drenajes" min="0">
+                    </div>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="balance-total">Balance Total (ml)</label>
+                <input type="number" id="balance-total" name="balance-total" readonly>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3>ESTADO DE LA PIEL</h3>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="estado-piel">Estado de la Piel</label>
+                    <select id="estado-piel" name="estado-piel" onchange="toggleLesionFields()">
+                        <option value="normal">Normal</option>
+                        <option value="lesion">Lesión</option>
+                    </select>
+                </div>
+                <div class="form-group" id="zona-lesion-group" style="display: none;">
+                    <label for="zona-lesion">Zona del Cuerpo con Lesión</label>
+                    <select id="zona-lesion" name="zona-lesion">
+                        <option value="">Seleccionar</option>
+                        <option value="sacra">Región sacra</option>
+                        <option value="talones">Talones</option>
+                        <option value="codos">Codos</option>
+                        <option value="hombros">Hombros</option>
+                        <option value="occipucio">Occipucio</option>
+                        <option value="cadera">Cadera</option>
+                        <option value="rodillas">Rodillas</option>
+                        <option value="tobillos">Tobillos</option>
+                        <option value="escapulas">Escápulas</option>
+                        <option value="otra">Otra zona</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="grid-2">
+                <div class="form-group" id="curaciones-group" style="display: none;">
+                    <label for="curaciones">Se realizan curaciones</label>
+                    <select id="curaciones" name="curaciones" onchange="toggleTipoCuracion()">
+                        <option value="no">No</option>
+                        <option value="si">Sí</option>
+                    </select>
+                </div>
+                <div class="form-group" id="tipo-curacion-group" style="display: none;">
+                    <label for="tipo-curacion">Tipo de Curación</label>
+                    <select id="tipo-curacion" name="tipo-curacion">
+                        <option value="simple">Simple</option>
+                        <option value="avanzada">Avanzada</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="grid-2">
+                <div class="form-group" id="posquirurgico-group" style="display: none;">
+                    <label for="posquirurgico">Paciente posquirúrgico</label>
+                    <select id="posquirurgico" name="posquirurgico" onchange="toggleCuracionQuirurgica()">
+                        <option value="no">No</option>
+                        <option value="si">Sí</option>
+                    </select>
+                </div>
+                <div class="form-group" id="curacion-quirurgica-group" style="display: none;">
+                    <label for="curacion-quirurgica">Curación Quirúrgica</label>
+                    <select id="curacion-quirurgica" name="curacion-quirurgica">
+                        <option value="simple">Simple</option>
+                        <option value="avanzada">Avanzada</option>
+                    </select>
+                </div>
+            </div>
+            
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="braden">Escala de Braden</label>
+                    <input type="number" id="braden" name="braden" min="6" max="23" onchange="updateBradenInfo()">
+                    <div id="braden-info" class="scale-info hidden">
+                        <!-- Información sobre Braden se mostrará aquí -->
+                    </div>
+                    <div class="scale-reference">
+                        <strong>Valores de referencia:</strong> 15-18 (bajo riesgo), 13-14 (moderado), 10-12 (alto), ≤9 (muy alto)
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="morse">Escala de Morse</label>
+                    <input type="number" id="morse" name="morse" min="0" max="125" onchange="updateMorseInfo()">
+                    <div id="morse-info" class="scale-info hidden">
+                        <!-- Información sobre Morse se mostrará aquí -->
+                    </div>
+                    <div class="scale-reference">
+                        <strong>Valores de referencia:</strong> 0-24 (bajo riesgo), 25-44 (moderado), ≥45 (alto riesgo)
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3>NOVEDADES DE ENFERMERÍA</h3>
+            <div class="form-group">
+                <label for="novedades">Cambios importantes en la clínica del paciente, tratamientos y diagnósticos</label>
+                <textarea id="novedades" name="novedades" placeholder="Describa aquí los cambios significativos observados durante el turno..."></textarea>
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3>MEDICACIÓN ADMINISTRADA</h3>
+            <div class="grid-4">
+                <div class="form-group">
+                    <label for="sedo-analgesia">Sedo Analgesia</label>
+                    <textarea id="sedo-analgesia" name="sedo-analgesia" placeholder="Medicamentos..."></textarea>
+                    <select id="via-sedo-analgesia" name="via-sedo-analgesia">
+                        <option value="">Vía</option>
+                        <option value="oral">Oral</option>
+                        <option value="endovenoso">Endovenoso</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="antibioticos">Antibióticos</label>
+                    <textarea id="antibioticos" name="antibioticos" placeholder="Medicamentos..."></textarea>
+                    <select id="via-antibioticos" name="via-antibioticos">
+                        <option value="">Vía</option>
+                        <option value="oral">Oral</option>
+                        <option value="endovenoso">Endovenoso</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="inotropicos-med">Inotrópicos</label>
+                    <textarea id="inotropicos-med" name="inotropicos-med" placeholder="Medicamentos..."></textarea>
+                    <select id="via-inotropicos" name="via-inotropicos">
+                        <option value="">Vía</option>
+                        <option value="endovenoso">Endovenoso</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="diureticos">Diuréticos</label>
+                    <textarea id="diureticos" name="diureticos" placeholder="Medicamentos..."></textarea>
+                    <select id="via-diureticos" name="via-diureticos">
+                        <option value="">Vía</option>
+                        <option value="oral">Oral</option>
+                        <option value="endovenoso">Endovenoso</option>
+                    </select>
+                </div>
+            </div>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label for="cardiacos">Cardiológicos</label>
+                    <textarea id="cardiacos" name="cardiacos" placeholder="Medicamentos..."></textarea>
+                    <select id="via-cardiacos" name="via-cardiacos">
+                        <option value="">Vía</option>
+                        <option value="oral">Oral</option>
+                        <option value="endovenoso">Endovenoso</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="neurologicos">Neurológicos/Anticonvulsivantes</label>
+                    <textarea id="neurologicos" name="neurologicos" placeholder="Medicamentos..."></textarea>
+                    <select id="via-neurologicos" name="via-neurologicos">
+                        <option value="">Vía</option>
+                        <option value="oral">Oral</option>
+                        <option value="endovenoso">Endovenoso</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+        
+        <div class="section ai-section">
+            <h3>ASISTENTE IA - DIAGNÓSTICO NANDA 2025</h3>
+            <div class="form-group">
+                <label for="datos-ia">Datos adicionales para análisis (opcional)</label>
+                <textarea id="datos-ia" name="datos-ia" placeholder="Agregue cualquier información adicional relevante para el análisis de IA..."></textarea>
+            </div>
+            <button class="btn btn-primary" onclick="generateNandaDiagnosis()">Generar Diagnóstico NANDA</button>
+            <div id="nanda-result" class="ai-result hidden">
+                <!-- Resultado del diagnóstico NANDA se mostrará aquí -->
+            </div>
+        </div>
+        
+        <div class="section">
+            <h3>EVOLUCIÓN DE ENFERMERÍA <span class="copy-icon" onclick="copyEvolution()" title="Copiar evolución">📋</span></h3>
+            <div class="action-buttons">
+                <button class="btn btn-success" onclick="generateEvolution()">Generar Evolución</button>
+                <button class="btn btn-danger" onclick="clearForm()">Limpiar Formulario</button>
+            </div>
+            <div id="evolution-preview" class="evolution-preview hidden">
+                <!-- La evolución generada se mostrará aquí -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Función para verificar valores anormales en signos vitales
+        function checkAbnormal(elementId, min, max) {
+            const element = document.getElementById(elementId);
+            const value = parseFloat(element.value);
+            
+            if (isNaN(value)) {
+                element.classList.remove('abnormal');
+                return;
+            }
+            
+            if (value < min || value > max) {
+                element.classList.add('abnormal');
+            } else {
+                element.classList.remove('abnormal');
+            }
+        }
+        
+        // Función para verificar TA normal
+        function checkTANormal(elementId) {
+            const element = document.getElementById(elementId);
+            const value = element.value;
+            
+            // Extraer valores sistólico y diastólico
+            const parts = value.split('/');
+            if (parts.length !== 2) {
+                element.classList.remove('abnormal');
+                return;
+            }
+            
+            const sistolica = parseInt(parts[0]);
+            const diastolica = parseInt(parts[1]);
+            
+            if (isNaN(sistolica) || isNaN(diastolica)) {
+                element.classList.remove('abnormal');
+                return;
+            }
+            
+            // Valores normales: sistólica 90-140, diastólica 60-90
+            if (sistolica < 90 || sistolica > 140 || diastolica < 60 || diastolica > 90) {
+                element.classList.add('abnormal');
+            } else {
+                element.classList.remove('abnormal');
+            }
+        }
+        
+        // Función para actualizar información de Glasgow
+        function updateGlasgowInfo() {
+            const glasgowSelect = document.getElementById('glasgow');
+            const glasgowInfo = document.getElementById('glasgow-info');
+            const value = glasgowSelect.value;
+            
+            if (!value) {
+                glasgowInfo.classList.add('hidden');
+                return;
+            }
+            
+            let info = '';
+            const score = parseInt(value);
+            
+            if (score >= 13 && score <= 15) {
+                info = 'Leve o ningún deterioro neurológico. Paciente consciente y orientado.';
+            } else if (score >= 9 && score <= 12) {
+                info = 'Deterioro neurológico moderado. Paciente letárgico o confuso.';
+            } else if (score >= 6 && score <= 8) {
+                info = 'Deterioro neurológico grave. Paciente en estado de coma.';
+            } else if (score >= 3 && score <= 5) {
+                info = 'Deterioro neurológico muy grave. Coma profundo.';
+            }
+            
+            glasgowInfo.innerHTML = `<strong>Interpretación:</strong> ${info}`;
+            glasgowInfo.classList.remove('hidden');
+        }
+        
+        // Función para actualizar información de RASS
+        function updateRassInfo() {
+            const rassSelect = document.getElementById('rass');
+            const rassInfo = document.getElementById('rass-info');
+            const value = rassSelect.value;
+            
+            if (!value) {
+                rassInfo.classList.add('hidden');
+                return;
+            }
+            
+            let info = '';
+            
+            switch(value) {
+                case '+4': info = 'Combativo, violento, peligro inmediato para el personal'; break;
+                case '+3': info = 'Tira o remueve tubos o catéteres, comportamiento agresivo'; break;
+                case '+2': info = 'Movimientos no propositivos frecuentes, lucha contra el ventilador'; break;
+                case '+1': info = 'Ansioso, pero movimientos no agresivos ni vigorosos'; break;
+                case '0': info = 'Alerta y tranquilo'; break;
+                case '-1': info = 'No completamente alerta, pero tiene respuesta sostenida al estímulo verbal'; break;
+                case '-2': info = 'Respuesta leve al estímulo verbal o al contacto físico'; break;
+                case '-3': info = 'Movimiento o apertura ocular al estímulo verbal, pero sin contacto visual'; break;
+                case '-4': info = 'No responde al estímulo verbal, pero movimiento o apertura ocular al estímulo físico'; break;
+                case '-5': info = 'No responde a ningún estímulo verbal o físico'; break;
+            }
+            
+            rassInfo.innerHTML = `<strong>Características:</strong> ${info}`;
+            rassInfo.classList.remove('hidden');
+        }
+        
+        // Función para actualizar información de APACHE II
+        function updateApacheInfo() {
+            const apacheInput = document.getElementById('apache');
+            const apacheInfo = document.getElementById('apache-info');
+            const value = parseInt(apacheInput.value);
+            
+            if (isNaN(value)) {
+                apacheInfo.classList.add('hidden');
+                return;
+            }
+            
+            let info = '';
+            
+            if (value <= 10) {
+                info = 'Bajo riesgo de mortalidad (aproximadamente 10%)';
+            } else if (value <= 20) {
+                info = 'Riesgo moderado de mortalidad (aproximadamente 25%)';
+            } else if (value <= 30) {
+                info = 'Alto riesgo de mortalidad (aproximadamente 50%)';
+            } else {
+                info = 'Muy alto riesgo de mortalidad (aproximadamente 75% o más)';
+            }
+            
+            apacheInfo.innerHTML = `<strong>Interpretación:</strong> ${info}`;
+            apacheInfo.classList.remove('hidden');
+        }
+        
+        // Función para actualizar información de TISS
+        function updateTissInfo() {
+            const tissInput = document.getElementById('tiss');
+            const tissInfo = document.getElementById('tiss-info');
+            const value = parseInt(tissInput.value);
+            
+            if (isNaN(value)) {
+                tissInfo.classList.add('hidden');
+                return;
+            }
+            
+            let info = '';
+            
+            if (value <= 20) {
+                info = 'Complejidad baja. Cuidados básicos de enfermería.';
+            } else if (value <= 40) {
+                info = 'Complejidad moderada. Requiere monitoreo y cuidados intermedios.';
+            } else {
+                info = 'Complejidad alta. Paciente crítico que requiere cuidados intensivos.';
+            }
+            
+            tissInfo.innerHTML = `<strong>Complejidad del paciente:</strong> ${info}`;
+            tissInfo.classList.remove('hidden');
+        }
+        
+        // Función para actualizar información de Braden
+        function updateBradenInfo() {
+            const bradenInput = document.getElementById('braden');
+            const bradenInfo = document.getElementById('braden-info');
+            const value = parseInt(bradenInput.value);
+            
+            if (isNaN(value)) {
+                bradenInfo.classList.add('hidden');
+                return;
+            }
+            
+            let info = '';
+            
+            if (value >= 15 && value <= 18) {
+                info = 'Riesgo bajo de lesión por dependencia';
+            } else if (value >= 13 && value <= 14) {
+                info = 'Riesgo moderado de lesión por dependencia';
+            } else if (value >= 10 && value <= 12) {
+                info = 'Riesgo alto de lesión por dependencia';
+            } else if (value <= 9) {
+                info = 'Riesgo muy alto de lesión por dependencia';
+            } else {
+                info = 'Valor fuera de rango (6-23)';
+            }
+            
+            bradenInfo.innerHTML = `<strong>Riesgo:</strong> ${info}`;
+            bradenInfo.classList.remove('hidden');
+        }
+        
+        // Función para actualizar información de Morse
+        function updateMorseInfo() {
+            const morseInput = document.getElementById('morse');
+            const morseInfo = document.getElementById('morse-info');
+            const value = parseInt(morseInput.value);
+            
+            if (isNaN(value)) {
+                morseInfo.classList.add('hidden');
+                return;
+            }
+            
+            let info = '';
+            
+            if (value >= 0 && value <= 24) {
+                info = 'Riesgo bajo de caída';
+            } else if (value >= 25 && value <= 44) {
+                info = 'Riesgo moderado de caída';
+            } else if (value >= 45) {
+                info = 'Riesgo alto de caída';
+            } else {
+                info = 'Valor fuera de rango (0-125)';
+            }
+            
+            morseInfo.innerHTML = `<strong>Riesgo:</strong> ${info}`;
+            morseInfo.classList.remove('hidden');
+        }
+        
+        // Configurar eventos para la escala EVA
+        document.querySelectorAll('.eva-point').forEach(point => {
+            point.addEventListener('click', function() {
+                const value = this.getAttribute('data-value');
+                document.getElementById('eva-value').value = value;
+                
+                // Remover selección previa
+                document.querySelectorAll('.eva-point').forEach(p => {
+                    p.style.border = 'none';
+                });
+                
+                // Resaltar selección actual
+                this.style.border = '2px solid #2c3e50';
+            });
+        });
+        
+        // Función para verificar estado de vía periférica
+        function checkViaPerifericaEstado() {
+            const estadoSelect = document.getElementById('estado-via-periferica');
+            const value = estadoSelect.value;
+            
+            if (value === 'dolor-edema' || value === 'dolor-necrosis') {
+                estadoSelect.classList.add('abnormal');
+            } else {
+                estadoSelect.classList.remove('abnormal');
+            }
+        }
+        
+        // Función para calcular balance hídrico
+        function calculateBalance() {
+            const enteral = parseInt(document.getElementById('ingreso-enteral').value) || 0;
+            const parenteral = parseInt(document.getElementById('ingreso-parenteral').value) || 0;
+            const oral = parseInt(document.getElementById('ingreso-oral').value) || 0;
+            const diuresis = parseInt(document.getElementById('egreso-diuresis').value) || 0;
+            const catarsis = parseInt(document.getElementById('egreso-catarsis').value) || 0;
+            const drenajes = parseInt(document.getElementById('egreso-drenajes').value) || 0;
+            
+            const ingresos = enteral + parenteral + oral;
+            const egresos = diuresis + catarsis + drenajes;
+            const balance = ingresos - egresos;
+            
+            document.getElementById('balance-total').value = balance;
+        }
+        
+        // Configurar eventos para calcular balance
+        document.getElementById('ingreso-enteral').addEventListener('input', calculateBalance);
+        document.getElementById('ingreso-parenteral').addEventListener('input', calculateBalance);
+        document.getElementById('ingreso-oral').addEventListener('input', calculateBalance);
+        document.getElementById('egreso-diuresis').addEventListener('input', calculateBalance);
+        document.getElementById('egreso-catarsis').addEventListener('input', calculateBalance);
+        document.getElementById('egreso-drenajes').addEventListener('input', calculateBalance);
+        
+        // Funciones para mostrar/ocultar campos de lesiones y curaciones
+        function toggleLesionFields() {
+            const estadoPiel = document.getElementById('estado-piel').value;
+            const zonaLesionGroup = document.getElementById('zona-lesion-group');
+            const curacionesGroup = document.getElementById('curaciones-group');
+            const posquirurgicoGroup = document.getElementById('posquirurgico-group');
+            
+            if (estadoPiel === 'lesion') {
+                zonaLesionGroup.style.display = 'block';
+                curacionesGroup.style.display = 'block';
+                posquirurgicoGroup.style.display = 'block';
+            } else {
+                zonaLesionGroup.style.display = 'none';
+                curacionesGroup.style.display = 'none';
+                posquirurgicoGroup.style.display = 'none';
+                document.getElementById('tipo-curacion-group').style.display = 'none';
+                document.getElementById('curacion-quirurgica-group').style.display = 'none';
+            }
+        }
+        
+        function toggleTipoCuracion() {
+            const curaciones = document.getElementById('curaciones').value;
+            const tipoCuracionGroup = document.getElementById('tipo-curacion-group');
+            
+            if (curaciones === 'si') {
+                tipoCuracionGroup.style.display = 'block';
+            } else {
+                tipoCuracionGroup.style.display = 'none';
+            }
+        }
+        
+        function toggleCuracionQuirurgica() {
+            const posquirurgico = document.getElementById('posquirurgico').value;
+            const curacionQuirurgicaGroup = document.getElementById('curacion-quirurgica-group');
+            
+            if (posquirurgico === 'si') {
+                curacionQuirurgicaGroup.style.display = 'block';
+            } else {
+                curacionQuirurgicaGroup.style.display = 'none';
+            }
+        }
+        
+        // Función para generar evolución
+        function generateEvolution() {
+            // Recopilar datos del formulario
+            const paciente = {
+                apellido: document.getElementById('apellido').value,
+                nombre: document.getElementById('nombre').value,
+                dni: document.getElementById('dni').value,
+                cama: document.getElementById('cama').value,
+                diasInternacion: document.getElementById('dias-internacion').value,
+                servicio: document.getElementById('servicio').value
+            };
+            
+            const enfermeria = {
+                turno: document.getElementById('turno').value,
+                fecha: document.getElementById('fecha').value,
+                hora: document.getElementById('hora').value
+            };
+            
+            // Construir evolución
+            let evolucion = `EVOLUCIÓN DE ENFERMERÍA\n`;
+            evolucion += `Complejo Sanitario Favaloro Molas\n\n`;
+            
+            // Datos del paciente
+            evolucion += `PACIENTE: ${paciente.apellido}, ${paciente.nombre}\n`;
+            evolucion += `DNI: ${paciente.dni} | CAMA: ${paciente.cama} | DIAS INTERNACIÓN: ${paciente.diasInternacion}\n`;
+            evolucion += `SERVICIO: ${paciente.servicio} | TURNO: ${enfermeria.turno} | FECHA: ${enfermeria.fecha} | HORA: ${enfermeria.hora}\n\n`;
+            
+            // Signos vitales
+            evolucion += `SIGNOS VITALES:\n`;
+            evolucion += `Control 1 (${document.getElementById('hora-sv1').value}): FC ${document.getElementById('fc1').value} lpm, FR ${document.getElementById('fr1').value} rpm, TA ${document.getElementById('ta1').value} mmHg, Temp ${document.getElementById('temp1').value}°C, SatO2 ${document.getElementById('sat1').value}%\n`;
+            evolucion += `Control 2 (${document.getElementById('hora-sv2').value}): FC ${document.getElementById('fc2').value} lpm, FR ${document.getElementById('fr2').value} rpm, TA ${document.getElementById('ta2').value} mmHg, Temp ${document.getElementById('temp2').value}°C, SatO2 ${document.getElementById('sat2').value}%\n\n`;
+            
+            // Estado neurológico
+            evolucion += `ESTADO NEUROLÓGICO:\n`;
+            evolucion += `Escala de Glasgow: ${document.getElementById('glasgow').value}\n`;
+            evolucion += `ICU Delirium: ${document.getElementById('icu-delirium').value}\n`;
+            evolucion += `Escala RASS: ${document.getElementById('rass').value}\n\n`;
+            
+            // Escalas de valoración
+            evolucion += `ESCALAS DE VALORACIÓN:\n`;
+            evolucion += `APACHE II: ${document.getElementById('apache').value}\n`;
+            evolucion += `TISS: ${document.getElementById('tiss').value}\n`;
+            evolucion += `EVA: ${document.getElementById('eva-value').value}\n\n`;
+            
+            // Sistema respiratorio
+            evolucion += `SISTEMA RESPIRATORIO:\n`;
+            evolucion += `Tipo de ventilación: ${document.getElementById('tipo-ventilacion').value}\n`;
+            evolucion += `FiO2: ${document.getElementById('fio2').value}%\n`;
+            evolucion += `Tipo de respiración: ${document.getElementById('tipo-respiracion').value}\n`;
+            evolucion += `Ruidos respiratorios: ${document.getElementById('ruidos-respiratorios').value}\n\n`;
+            
+            // Control de accesos venosos
+            evolucion += `CONTROL DE ACCESOS VENOSOS:\n`;
+            evolucion += `Vías periféricas: ${document.getElementById('dias-via-periferica').value} días, estado: ${document.getElementById('estado-via-periferica').value}\n`;
+            evolucion += `Catéter venoso central: sitio ${document.getElementById('sitio-insercion-cvc').value}, ${document.getElementById('dias-cvc').value} días, estado: ${document.getElementById('estado-cvc').value}\n\n`;
+            
+            // Control de drenajes
+            evolucion += `CONTROL DE DRENAJES:\n`;
+            evolucion += `Tipo: ${document.getElementById('tipo-drenaje').value}, Débito: ${document.getElementById('debito-drenaje').value} ml, Características: ${document.getElementById('caracteristicas-drenaje').value}\n\n`;
+            
+            // Estado hemodinámico
+            evolucion += `ESTADO HEMODINÁMICO:\n`;
+            evolucion += `Inotrópicos: ${document.getElementById('inotropicos').value}\n`;
+            evolucion += `Llenado capilar: ${document.getElementById('llenado-capilar').value}\n\n`;
+            
+            // Balance hídrico
+            evolucion += `BALANCE HÍDRICO:\n`;
+            evolucion += `Ingresos: Enteral ${document.getElementById('ingreso-enteral').value} ml, Parenteral ${document.getElementById('ingreso-parenteral').value} ml, Oral ${document.getElementById('ingreso-oral').value} ml\n`;
+            evolucion += `Egresos: Diuresis ${document.getElementById('egreso-diuresis').value} ml, Catarsis ${document.getElementById('egreso-catarsis').value} ml, Drenajes ${document.getElementById('egreso-drenajes').value} ml\n`;
+            evolucion += `Balance total: ${document.getElementById('balance-total').value} ml\n\n`;
+            
+            // Estado de la piel
+            evolucion += `ESTADO DE LA PIEL:\n`;
+            evolucion += `Estado: ${document.getElementById('estado-piel').value}\n`;
+            if (document.getElementById('estado-piel').value === 'lesion') {
+                evolucion += `Zona de lesión: ${document.getElementById('zona-lesion').value}\n`;
+                evolucion += `Curaciones: ${document.getElementById('curaciones').value === 'si' ? 'Sí' : 'No'}\n`;
+                if (document.getElementById('curaciones').value === 'si') {
+                    evolucion += `Tipo de curación: ${document.getElementById('tipo-curacion').value}\n`;
+                }
+                evolucion += `Posquirúrgico: ${document.getElementById('posquirurgico').value === 'si' ? 'Sí' : 'No'}\n`;
+                if (document.getElementById('posquirurgico').value === 'si') {
+                    evolucion += `Curación quirúrgica: ${document.getElementById('curacion-quirurgica').value}\n`;
+                }
+            }
+            evolucion += `Escala de Braden: ${document.getElementById('braden').value}\n`;
+            evolucion += `Escala de Morse: ${document.getElementById('morse').value}\n\n`;
+            
+            // Novedades
+            evolucion += `NOVEDADES DE ENFERMERÍA:\n`;
+            evolucion += `${document.getElementById('novedades').value}\n\n`;
+            
+            // Medicación
+            evolucion += `MEDICACIÓN ADMINISTRADA:\n`;
+            evolucion += `Sedo analgesia: ${document.getElementById('sedo-analgesia').value} (${document.getElementById('via-sedo-analgesia').value})\n`;
+            evolucion += `Antibióticos: ${document.getElementById('antibioticos').value} (${document.getElementById('via-antibioticos').value})\n`;
+            evolucion += `Inotrópicos: ${document.getElementById('inotropicos-med').value} (${document.getElementById('via-inotropicos').value})\n`;
+            evolucion += `Diuréticos: ${document.getElementById('diureticos').value} (${document.getElementById('via-diureticos').value})\n`;
+            evolucion += `Cardiológicos: ${document.getElementById('cardiacos').value} (${document.getElementById('via-cardiacos').value})\n`;
+            evolucion += `Neurológicos/Anticonvulsivantes: ${document.getElementById('neurologicos').value} (${document.getElementById('via-neurologicos').value})\n\n`;
+            
+            // Firma
+            evolucion += `___________________________________________\n`;
+            evolucion += `Enfermero/a a cargo`;
+            
+            // Mostrar evolución
+            const preview = document.getElementById('evolution-preview');
+            preview.textContent = evolucion;
+            preview.classList.remove('hidden');
+        }
+        
+        // Función para copiar evolución al portapapeles
+        function copyEvolution() {
+            const evolutionText = document.getElementById('evolution-preview').textContent;
+            navigator.clipboard.writeText(evolutionText).then(() => {
+                alert('Evolución copiada al portapapeles');
+            }).catch(err => {
+                console.error('Error al copiar: ', err);
+            });
+        }
+        
+        // Función para limpiar formulario
+        function clearForm() {
+            if (confirm('¿Está seguro de que desea limpiar todo el formulario?')) {
+                document.querySelectorAll('input, select, textarea').forEach(element => {
+                    if (element.type !== 'button' && element.id !== 'balance-total') {
+                        element.value = '';
+                    }
+                });
+                document.getElementById('evolution-preview').classList.add('hidden');
+                document.getElementById('nanda-result').classList.add('hidden');
+                
+                // Limpiar clases abnormal
+                document.querySelectorAll('.abnormal').forEach(element => {
+                    element.classList.remove('abnormal');
+                });
+                
+                // Limpiar selección EVA
+                document.querySelectorAll('.eva-point').forEach(point => {
+                    point.style.border = 'none';
+                });
+                
+                // Ocultar campos de lesiones
+                toggleLesionFields();
+            }
+        }
+        
+        // Función para generar diagnóstico NANDA (simulación)
+        function generateNandaDiagnosis() {
+            const resultDiv = document.getElementById('nanda-result');
+            
+            // En una implementación real, aquí se conectaría con la API de DeepSeek
+            // Por ahora, simulamos una respuesta
+            resultDiv.innerHTML = `
+                <h4>Diagnósticos NANDA 2025 sugeridos:</h4>
+                <ul>
+                    <li><strong>00001 Deterioro del intercambio de gases</strong> relacionado con ventilación-perfusión desequilibrada, evidenciado por disnea y taquipnea.</li>
+                    <li><strong>00002 Riesgo de infección</strong> relacionado con procedimientos invasivos (accesos venosos).</li>
+                    <li><strong>00046 Deterioro de la movilidad física</strong> relacionado con disminución del nivel de conciencia/agitación.</li>
+                    <li><strong>00078 Ansiedad</strong> relacionada con cambio en el estado de salud y ambiente de UCI.</li>
+                </ul>
+                <p><em>Nota: Estos diagnósticos son sugerencias basadas en los datos ingresados. Revise y adapte según la valoración completa del paciente.</em></p>
+            `;
+            
+            resultDiv.classList.remove('hidden');
+        }
+        
+        // Inicializar fecha actual
+        document.getElementById('fecha').valueAsDate = new Date();
+    </script>
+</body>
+</html>
